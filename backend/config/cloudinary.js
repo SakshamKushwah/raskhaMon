@@ -1,11 +1,17 @@
-import { v2 as cloudinary } from 'cloudinary'
+// config/cloudinary.js
+import { v2 as cloudinary } from "cloudinary";
+import dotenv from "dotenv";
 
-const connectCloudinary = async () => {
+dotenv.config(); // ✅ Load env first
+
+export const connectCloudinary = () => {
   cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_NAME,
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_SECRET_KEY
-  })
-}
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+  });
+  console.log("✅ Connected to Cloudinary");
+};
 
-export default connectCloudinary
+// ✅ Export the configured cloudinary instance as well
+export default cloudinary;

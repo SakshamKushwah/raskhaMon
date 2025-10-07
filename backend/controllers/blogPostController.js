@@ -83,7 +83,7 @@ export const submitBlogPost = async (req, res) => {
         : [],
       imageUrl,
       isAnonymous,
-      status: "pending",
+      status: "approved",
       submittedAt: new Date(),
     });
 

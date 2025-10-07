@@ -3,7 +3,8 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import connetDB from "./config/mongodb.js";
-import connectCloudinary from "./config/cloudinary.js";
+import { connectCloudinary } from "./config/cloudinary.js"; // ✅ named import
+
 import adminRouter from "./routes/adminRoute.js";
 import doctorRouter from "./routes/doctorRoute.js";
 import userRouter from "./routes/userRoute.js";
@@ -19,7 +20,8 @@ import analyticsRouter from "./routes/userAnalyticsRoute.js";
 const app = express();
 const port = process.env.PORT || 4000;
 connetDB();
-connectCloudinary();
+connectCloudinary(); // ✅ configures cloudinary
+
 
 // -------- middlewares ---------
 app.use(express.json({ limit: "400mb" }));

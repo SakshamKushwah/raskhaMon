@@ -4,7 +4,8 @@ import path from "path";
 import { fileURLToPath } from "url";
 import fs from "fs";
 import authUser from "../middlewares/authUser.js";
-import { v2 as cloudinary } from "cloudinary";
+import cloudinary from "../config/cloudinary.js";
+
 
 const router = express.Router();
 const __filename = fileURLToPath(import.meta.url);

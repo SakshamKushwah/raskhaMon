@@ -9,7 +9,7 @@ import {
   CardContent,
 } from "../components/ui/card";
 import { Button } from "../components/ui/button";
-// import BlogSubmission from "../components/BlogSubmission";
+import BlogSubmission from "../components/BlogSubmission";
 import TestConnection from "../components/TestConnection";
 import { useAuth } from "../context/AppContext";
 import axios from "axios";
@@ -39,7 +39,7 @@ const Resources = () => {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentSlide, setCurrentSlide] = useState(0);
-  // const [showBlogSubmission, setShowBlogSubmission] = useState(false);
+  const [showBlogSubmission, setShowBlogSubmission] = useState(false);
   const [blogPosts, setBlogPosts] = useState([]);
   const [featuredPosts, setFeaturedPosts] = useState([]);
   const [loading, setLoading] = useState(true);
